@@ -1,24 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090a0f" />
-    <meta
-      name="description"
-      content="Divya Bharti is an aspiring AI/ML Engineer and Software Developer building intelligent systems with machine learning, LLMs, and full-stack engineering."
-    />
+    <title>Divya Bharti · Aspiring AI Engineer</title>
+    <meta name="description" content="Divya Bharti is a B.Tech AI & Data Science student at Poornima University building machine learning, RAG and LLM applications with Python, FastAPI and React." />
+    <meta name="author" content="Divya Bharti" />
+    <meta name="keywords" content="Divya Bharti, AI Engineer, Generative AI, RAG, LLM, Machine Learning, FastAPI, Python, Portfolio, Jaipur" />
+    <meta name="theme-color" content="#07070b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / social preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Divya Bharti — AI/ML Engineer & Software Developer" />
-    <meta
-      property="og:description"
-      content="Explore Divya Bharti's AI, machine learning, and software engineering projects."
-    />
-    <meta name="color-scheme" content="dark" />
-    <title>Divya Bharti — AI/ML Engineer &amp; Software Developer</title>
+    <meta property="og:title" content="Divya Bharti · Aspiring AI Engineer" />
+    <meta property="og:description" content="Building intelligent systems that solve real-world problems: ML, RAG and LLM applications with FastAPI and React." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Divya Bharti · Aspiring AI Engineer" />
+    <meta name="twitter:description" content="ML, RAG and LLM applications with FastAPI and React." />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Divya Bharti",
+        "jobTitle": "Aspiring AI Engineer",
+        "email": "mailto:db450293@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Jaipur", "addressRegion": "Rajasthan", "addressCountry": "IN" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Poornima University" },
+        "sameAs": ["https://github.com/divya234-hue", "https://leetcode.com/u/diviii03/"]
+      }
+    </script>
+
+    <!-- Apply saved theme before first paint to avoid a flash -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Divya Bharti, aspiring AI Engineer. Enable JavaScript to view this portfolio, or visit https://github.com/divya234-hue</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

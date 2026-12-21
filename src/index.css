@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic color tokens. Light values here, dark values in .dark below. */
+:root {
+  --bg: #f7f7fb;
+  --bg-elev: #ffffff;
+  --fg: #0d0d14;
+  --muted: #5b5b6e;
+  --subtle: #8a8a9c;
+  --line: rgb(13 13 20 / 0.09);
+  --line-strong: rgb(13 13 20 / 0.16);
+  --glass: rgb(255 255 255 / 0.7);
+  --violet: #7c3aed;
+  --blue: #2563eb;
+  --glow: rgb(124 58 237 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #07070b;
+  --bg-elev: #0e0e15;
+  --fg: #ededf3;
+  --muted: #9a9aae;
+  --subtle: #6b6b80;
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --glass: rgb(16 16 24 / 0.6);
+  --violet: #a78bfa;
+  --blue: #60a5fa;
+  --glow: rgb(139 92 246 / 0.18);
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-glass: var(--glass);
+  --color-violet: var(--violet);
+  --color-blue: var(--blue);
+
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.5); }
+    50% { box-shadow: 0 0 0 5px rgb(34 197 94 / 0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(139 92 246 / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Subtle glass surface used for cards */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--violet) 10%, var(--blue) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Faint engineering grid behind the hero */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+  }
+  /* Mouse-follow spotlight; --x / --y are set from JS */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Hero visual: flowing pulses along network edges */
+.edge-flow {
+  stroke-dasharray: 4 10;
+  animation: edge-flow 2.4s linear infinite;
+}
+@keyframes edge-flow {
+  to { stroke-dashoffset: -28; }
+}
+.caret::after {
+  content: '▍';
+  margin-left: 2px;
+  color: var(--violet);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
