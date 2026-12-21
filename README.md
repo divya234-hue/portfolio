@@ -69,8 +69,7 @@ Add `VITE_FORMSPREE_ID` under Environment Variables if you use Formspree.
 
 **Netlify**: build command `npm run build`, publish directory `dist`.
 
-**GitHub Pages**: push to `main`, then in the repo go to *Settings → Pages → Source: GitHub Actions*.
-The included workflow (`.github/workflows/deploy-pages.yml`) builds with the correct sub-path automatically.
+**GitHub Pages**: build with `VITE_BASE=/portfolio/ npm run build` and publish `dist/`.
 
 After deploying, update the `og:image` and add `og:url` in `index.html` to your full domain so link previews work on LinkedIn and X.
 
