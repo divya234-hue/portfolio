@@ -56,7 +56,6 @@ public/
 ```
 
 ## GitHub data
-
 The **GitHub & Open Source** section reads live from the public GitHub API (profile, repositories,
 merged pull requests to other people's projects). Responses are cached for 30 minutes per visitor.
 If the API is rate-limited or unreachable, the section shows links instead of numbers; it never shows estimates.
